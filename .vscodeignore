@@ -1,0 +1,17 @@
+.vscode/**
+.vscode-test/**
+node_modules/**
+src/**
+webview-ui/src/**
+webview-ui/node_modules/**
+webview-ui/public/**
+types/**
+out/**/*.map
+**/*.map
+**/*.ts
+.gitignore
+.eslintrc.json
+.yarnrc
+tsconfig.json
+package-lock.json
+*.vsix

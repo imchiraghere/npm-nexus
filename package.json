@@ -1,0 +1,167 @@
+{
+  "name": "npm-nexus",
+  "displayName": "NPM Nexus",
+  "description": "Next-generation visual npm dependency manager with glassmorphism UI, health scores, security audit, bulk updates, and advanced analytics",
+  "version": "1.0.0",
+  "publisher": "ImchiragHere",
+  "author": {
+    "name": "Chirag Soni"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ImchiragHere/npm-nexus"
+  },
+  "icon": "resources/icon.png",
+  "license": "MIT",
+  "keywords": [
+    "npm",
+    "dependencies",
+    "packages",
+    "manager",
+    "update",
+    "audit",
+    "security",
+    "semver",
+    "visual"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:npm-nexus.openManager",
+    "onView:npm-nexus.sidebar"
+  ],
+  "main": "./out/src/core/extension.js",
+  "galleryBanner": {
+    "color": "#0f0f1a",
+    "theme": "dark"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "npm-nexus.openManager",
+        "title": "NPM Nexus: Open Manager",
+        "icon": "$(package)"
+      },
+      {
+        "command": "npm-nexus.refresh",
+        "title": "NPM Nexus: Refresh Dependencies",
+        "icon": "$(refresh)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "npm-nexus",
+          "title": "NPM Nexus",
+          "icon": "$(package)"
+        }
+      ]
+    },
+    "views": {
+      "npm-nexus": [
+        {
+          "type": "webview",
+          "id": "npm-nexus.sidebar",
+          "name": "NPM Nexus",
+          "contextualTitle": "NPM Nexus"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "npm-nexus.openManager"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "npm-nexus.openManager",
+          "when": "resourceFilename == package.json",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "NPM Nexus",
+      "properties": {
+        "npm-nexus.columns.size": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Size column"
+        },
+        "npm-nexus.columns.type": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show Type column"
+        },
+        "npm-nexus.columns.lastUpdate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Last Update column"
+        },
+        "npm-nexus.columns.security": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Security column"
+        },
+        "npm-nexus.columns.semverUpdate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Update Type column (MAJOR/MINOR/PATCH)"
+        },
+        "npm-nexus.ignoredPackages": {
+          "type": "array",
+          "default": [],
+          "description": "List of packages to ignore for updates",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "pinnedVersion": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "npm-nexus.favoritePackages": {
+          "type": "array",
+          "default": [],
+          "description": "List of favorite packages",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile && npm run build:webview",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build:webview": "cd webview-ui && npm run build",
+    "build:webview:dev": "cd webview-ui && npm run build:dev",
+    "install:all": "npm install && cd webview-ui && npm install",
+    "dev": "npm run build:webview:dev && npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^8.57.0",
+    "@typescript-eslint/parser": "^8.57.0",
+    "eslint": "^8.57.1",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3"
+  }
+}

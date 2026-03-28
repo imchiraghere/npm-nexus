@@ -1,0 +1,26 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# TypeScript compiled output
+out/
+
+# Webview build artifacts
+webview-ui/node_modules/
+webview-ui/dist/
+
+# VS Code Extension Package
+*.vsix
+
+# VS Code test output
+.vscode-test/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
