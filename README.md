@@ -4,7 +4,7 @@ Welcome to **NPM Nexus**, the next-generation visual npm package manager built d
 
 > **Designed by chirag soni (@ImchiragHere)**
 
-![Glassmorphism UI](https://raw.githubusercontent.com/ImchiragHere/npm-nexus/main/resources/preview.png)
+![Glassmorphism UI](resources/Preview.gif)
 
 ## Overview
 
@@ -33,7 +33,7 @@ Enjoy a beautiful **glassmorphism-inspired UI**, complete with real-time analyti
 
 ## Support & Feedback
 
-If you enjoy using NPM Nexus, please leave a review! For issues and feature requests, visit the [GitHub Repository](https://github.com/ImchiragHere/npm-nexus).
+If you enjoy using NPM Nexus, please leave a review! For issues and feature requests, visit the [GitHub Repository](https://github.com/imchiragHere/npm-nexus).
 
 ---
-**Enjoying NPM Nexus?** [Star the repo on GitHub!](https://github.com/ImchiragHere/npm-nexus) ⭐
+**Enjoying NPM Nexus?** [Star the repo on GitHub!](https://github.com/imchiragHere/npm-nexus) ⭐
